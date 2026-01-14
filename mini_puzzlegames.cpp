@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <iomanip>
 using namespace std;
 
 /* =========================================================
@@ -48,10 +49,10 @@ void gameTicTacToe() {
     cout << "=== Tic-Tac-Toe ===\n";
     while (true) {
         drawTicTacToe(b);
-        cout << "Player " << cur << " enter row (1-3) and col (1-3): ";
-        int r, c;
-        r = getIntInRange(1, 3);
-        c = getIntInRange(1, 3);
+        cout << "Player " << cur << " enter row (1-3): ";
+        int r = getIntInRange(1, 3);
+        cout << "Enter col (1-3): ";
+        int c = getIntInRange(1, 3);
         r--; c--;
         if (b[r][c] != ' ') {
             cout << "Cell occupied. Try again.\n";
@@ -207,8 +208,7 @@ bool isSolvedSliding(const vector<vector<int>>& b) {
 void gameSlidingPuzzle() {
     cout << "=== Sliding Puzzle (3x3) ===\n";
     vector<int> arr = {1,2,3,4,5,6,7,8,0};
-    srand((unsigned)time(nullptr));
-    random_shuffle(arr.begin(), arr.end());
+    shuffle(arr.begin(), arr.end(), default_random_engine(time(nullptr)));
     vector<vector<int>> b(3, vector<int>(3));
     int idx = 0, br = 0, bc = 0;
     for (int i = 0; i < 3; ++i)
@@ -228,10 +228,10 @@ void gameSlidingPuzzle() {
         ch = tolower(ch);
         if (ch == 'q') break;
         int nr = br, nc = bc;
-        if (ch == 'w') nr++;
-        else if (ch == 's') nr--;
-        else if (ch == 'a') nc++;
-        else if (ch == 'd') nc--;
+        if (ch == 'w') nr--;
+        else if (ch == 's') nr++;
+        else if (ch == 'a') nc--;
+        else if (ch == 'd') nc++;
         else {
             cout << "Use only W/A/S/D/Q.\n";
             continue;
@@ -390,9 +390,7 @@ void gameMatch3() {
    ========================================================= */
 
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
+    
     while (true) {
         cout << "\n===== Mini Game Hub =====\n";
         cout << "1. Tic-Tac-Toe\n";
